@@ -15,6 +15,7 @@ import { initParallaxShowcase } from './parallax-cards.js';
 import { initCardSpread } from './card-spread.js';
 import { createLightbox } from './lightbox.js';
 import { initMotion } from './motion.js';
+import { runAsciiEyesLoader } from './ascii-loader.js';
 
 const formatNum = (n) => String(n).padStart(2, '0');
 const HOMEPAGE_LIMIT = 6;
@@ -68,7 +69,7 @@ function initMobileMenu() {
   });
 }
 
-function initHeroParticles() {
+function initHeroParticles(gentleStart = false, deferLoop = false, onReady) {
   const root = document.querySelector('[data-faces-root]');
   const statusEl = document.querySelector('[data-faces-status]');
   const indexEl = document.querySelector('[data-face-index]');
@@ -135,10 +136,13 @@ function initHeroParticles() {
         grainColor: 1,
         drift: 0.85,
         offsetY: 0.04,
+        gentleStart,
+        deferLoop,
         background: '#09090d',
         autoCycleMs: 5200,
         onChange: (idx) => setActiveUI(idx),
       });
+      onReady?.(controller);
       statusEl?.classList.add('is-hidden');
     })
     .catch((err) => {
@@ -453,6 +457,30 @@ function renderAboutAndContact() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  // Sync body class if head script flagged preloading (first visit per tab session)
+  const isPreloading = document.documentElement.classList.contains('is-preloading');
+  if (isPreloading) {
+    document.body.classList.add('is-preloading');
+  } else {
+    document.querySelector('[data-ascii-loader]')?.remove();
+  }
+
+  // Launch ASCII Eyes preloader immediately while hero particles initialize concurrently
+  let heroResumePending = false;
+  let resumeHero = null;
+  const wakeHero = () => {
+    if (resumeHero) resumeHero();
+    else heroResumePending = true;
+  };
+
+  runAsciiEyesLoader({
+    onHeroReady: wakeHero,
+    onRevealStart: () => {
+      wakeHero();
+      document.body.classList.remove('is-preloading');
+    },
+  });
+
   const categoryLabels = Object.fromEntries(PORTFOLIO_CATEGORIES.map((c) => [c.id, c.label]));
   const visiblePortfolio = PORTFOLIO_ITEMS
     .filter((item) => !item.hidden)
@@ -462,7 +490,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   injectStaticIcons();
   initMobileMenu();
-  initHeroParticles();
+  initHeroParticles(isPreloading, isPreloading, (ctrl) => {
+    resumeHero = () => ctrl?.resume?.();
+    if (heroResumePending) resumeHero();
+  });
   const openArchive = initGalleryAndArchive(visiblePortfolio, lightbox);
   initShowcase(visiblePortfolio, lightbox, openArchive);
   initPlayground(lightbox);

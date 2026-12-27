@@ -245,7 +245,7 @@
 }
 .qpc-faces-particles { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--obsidian); color: var(--pearl); user-select: none; }
 .qpc-faces-particles__stage { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.qpc-faces-particles__fallback { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; pointer-events: none; transition: opacity 400ms var(--ease-out); }
+.qpc-faces-particles__fallback { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; mix-blend-mode: lighten; opacity: 0; pointer-events: none; transition: opacity 400ms var(--ease-out); }
 .qpc-faces-particles.is-fallback .qpc-faces-particles__fallback { opacity: 0.92; }
 .qpc-faces-particles__team { margin: 0; padding: 0; list-style: none; }
 .qpc-faces-particles__member { position: absolute; right: clamp(1.5rem, 4vw, 3.5rem); bottom: clamp(2rem, 5vh, 3.5rem); left: clamp(1.5rem, 4vw, 3.5rem); text-align: center; visibility: hidden; pointer-events: none; }

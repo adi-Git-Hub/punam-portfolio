@@ -12,8 +12,26 @@
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/gallery.css">
+  <link rel="stylesheet" href="css/loader.css">
+  <script>
+    (function () {
+      try {
+        var force = location.search.indexOf('intro') !== -1;
+        var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var seen = sessionStorage.getItem('mp_ascii_intro_seen') === '1';
+        if (force || (!reduced && !seen)) {
+          document.documentElement.classList.add('is-preloading');
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
+
+<!-- Cinematic ASCII Eyes Preloader (first visit per tab session; click or Esc to skip) -->
+<div class="ascii-loader" data-ascii-loader aria-hidden="true">
+  <canvas class="ascii-loader__canvas"></canvas>
+</div>
 
 <!-- Minimal Adaptive Floating Navigation -->
 <header class="site-nav" data-nav data-nav-theme="dark">

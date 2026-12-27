@@ -337,6 +337,8 @@ void main() {
     grainColor = 1,
     drift = 1,
     offsetY = 0.06,
+    gentleStart = false,
+    deferLoop = false,
     background,
     autoCycleMs = 5500,
     onChange,
@@ -369,8 +371,11 @@ void main() {
     const start = new Float32Array(count * 7);
     for (let i = 0; i < count; i++) {
       const a = Math.random() * Math.PI * 2;
-      const r = 1.15 + Math.random() * 1.45;
-      start.set([Math.cos(a) * r, Math.sin(a) * r, Math.random() - 0.5, 0.5], i * 7);
+      // Gentle calm cloud during ASCII loader handoff so the portrait forms elegantly;
+      // interactive click-to-burst and hover ripple remain full-strength.
+      const r = gentleStart ? (0.10 + Math.random() * 0.42) : (1.15 + Math.random() * 1.45);
+      const lumStart = gentleStart ? (0.32 + Math.random() * 0.38) : 0.5;
+      start.set([Math.cos(a) * r, Math.sin(a) * r, (Math.random() - 0.5) * (gentleStart ? 0.22 : 1), lumStart], i * 7);
     }
 
     const seeds = buffer(Float32Array.from({ length: count * 4 }, Math.random));
@@ -586,10 +591,11 @@ void main() {
     let age = 0;
     let rafId = 0;
     let visible = true;
+    let paused = Boolean(deferLoop);
     let destroyed = false;
 
     const frame = (now) => {
-      if (destroyed || !visible) {
+      if (destroyed || !visible || paused) {
         rafId = 0;
         return;
       }
@@ -631,7 +637,7 @@ void main() {
     };
 
     const startLoop = () => {
-      if (destroyed || rafId || !visible || document.hidden) return;
+      if (destroyed || rafId || !visible || paused || document.hidden) return;
       then = performance.now();
       rafId = requestAnimationFrame(frame);
     };
@@ -654,13 +660,23 @@ void main() {
     visibilityObserver.observe(el);
 
     resize();
-    startLoop();
-    resetAutoCycle();
+    // Draw one warm frame immediately so WebGL2 shaders & textures are compiled in VRAM
+    draw(0, 0.016);
+    if (!paused) {
+      startLoop();
+      resetAutoCycle();
+    }
 
     return {
       next: () => step(1),
       prev: () => step(-1),
       goTo,
+      resume() {
+        if (!paused || destroyed) return;
+        paused = false;
+        startLoop();
+        resetAutoCycle();
+      },
       getIndex: () => wrap(Math.round(settled), faces.length),
       count: faces.length,
       destroy() {
