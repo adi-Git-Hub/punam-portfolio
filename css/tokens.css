@@ -1,0 +1,274 @@
+/* Design Tokens — Balanced Dark & Light Editorial System */
+:root {
+  /* Core Dark Surfaces */
+  --obsidian: #09090d;
+  --cinema-black: #0b0b0f;
+  --charcoal: #121217;
+  --carbon: #111116;
+  --graphite: #1a1a21;
+  --plum: #211b30;
+
+  /* Core Light Editorial Surfaces */
+  --warm-paper: #f1efea;
+  --lavender-mist: #dcd5f3;
+  --gallery-neutral: #f6f5f2;
+  --warm-stone: #eae7e2;
+
+  /* Inks & Accents */
+  --pearl: #f2f1f4;
+  --silver: #a5a5b0;
+  --silver-dim: rgba(165, 165, 176, 0.66);
+  --lavender: #b8a1ff;
+  --lavender-ink: #5a42b5;
+  --lavender-deep: #3d2a87;
+  --lavender-soft: rgba(184, 161, 255, 0.14);
+
+  --ink-dark: #111116;
+  --ink-dark-muted: #45454f;
+  --ink-dark-dim: #62626e;
+
+  --hairline: rgba(242, 241, 244, 0.11);
+  --hairline-strong: rgba(242, 241, 244, 0.24);
+  --hairline-dark: rgba(17, 17, 22, 0.12);
+  --hairline-dark-strong: rgba(17, 17, 22, 0.26);
+
+  /* Semantic theme defaults (dark) */
+  --surface: var(--obsidian);
+  --ink: var(--pearl);
+  --ink-muted: var(--silver);
+  --ink-dim: var(--silver-dim);
+  --rule: var(--hairline);
+  --rule-strong: var(--hairline-strong);
+  --accent: var(--lavender);
+  --accent-soft: var(--lavender-soft);
+
+  /* Compatibility alias for particle shader ground */
+  --ground: var(--obsidian);
+  --soft: var(--pearl);
+
+  /* Typography */
+  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-body: "Instrument Sans", system-ui, -apple-system, sans-serif;
+
+  /* Fluid spacing & grid */
+  --page-x: clamp(1.25rem, 4vw, 3.75rem);
+  --gutter: clamp(1rem, 2vw, 1.75rem);
+  --section-y: clamp(4.5rem, 9vw, 8.5rem);
+  --max-w: 1680px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-btn: 180ms;
+  --t-hover: 300ms;
+  --t-filter: 420ms;
+  --t-reveal: 750ms;
+  --t-modal: 480ms;
+}
+
+/* Automatic semantic contrast tokens per light/dark band */
+[data-theme="light"] {
+  --ink: var(--ink-dark);
+  --ink-muted: var(--ink-dark-muted);
+  --ink-dim: var(--ink-dark-dim);
+  --rule: var(--hairline-dark);
+  --rule-strong: var(--hairline-dark-strong);
+  --accent: var(--lavender-ink);
+  --accent-soft: rgba(90, 66, 181, 0.1);
+}
+
+[data-theme="dark"] {
+  --ink: var(--pearl);
+  --ink-muted: var(--silver);
+  --ink-dim: var(--silver-dim);
+  --rule: var(--hairline);
+  --rule-strong: var(--hairline-strong);
+  --accent: var(--lavender);
+  --accent-soft: var(--lavender-soft);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--obsidian);
+  color: var(--pearl);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background: var(--obsidian);
+  color: var(--pearl);
+  overflow-x: hidden;
+  line-height: 1.5;
+}
+
+body.is-lightbox-open,
+body.is-menu-open {
+  overflow: hidden;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+a,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+a {
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 1.5px solid var(--lavender);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Reusable container */
+.shell {
+  width: 100%;
+  max-width: var(--max-w);
+  margin-inline: auto;
+  padding-inline: var(--page-x);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--silver);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--lavender);
+  flex-shrink: 0;
+}
+
+/* Animated Icon Micro-Interactions (inspired by lucide-animated, MIT) */
+.anim-icon {
+  width: 1.05em;
+  height: 1.05em;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.anim-icon path,
+.anim-icon line,
+.anim-icon circle {
+  transition: transform 280ms var(--ease-out), opacity 220ms var(--ease-out);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+:is(a, button):is(:hover, :focus-visible) .anim-icon--arrow-right .ai-head {
+  transform: translateX(2.5px);
+}
+:is(a, button):is(:hover, :focus-visible) .anim-icon--arrow-right .ai-stem {
+  transform: scaleX(1.12);
+}
+
+:is(a, button):is(:hover, :focus-visible) .anim-icon--arrow-up-right .ai-diag {
+  transform: translate(2.5px, -2.5px);
+}
+
+:is(a, button):is(:hover, :focus-visible) .anim-icon--arrow-up .ai-shaft,
+:is(a, button):is(:hover, :focus-visible) .anim-icon--arrow-up .ai-tip {
+  transform: translateY(-2.5px);
+}
+
+:is(a, button):is(:hover, :focus-visible) .anim-icon--arrow-down .ai-shaft,
+:is(a, button):is(:hover, :focus-visible) .anim-icon--arrow-down .ai-tip {
+  transform: translateY(2.5px);
+}
+
+:is(a, button):is(:hover, :focus-visible) .anim-icon--chevron-left .ai-chev {
+  transform: translateX(-2.5px);
+}
+
+:is(a, button):is(:hover, :focus-visible) .anim-icon--chevron-right .ai-chev {
+  transform: translateX(2.5px);
+}
+
+:is(a, button, .work-card):is(:hover, :focus-visible) .anim-icon--expand .ai-tr {
+  transform: translate(1.8px, -1.8px);
+}
+:is(a, button, .work-card):is(:hover, :focus-visible) .anim-icon--expand .ai-bl {
+  transform: translate(-1.8px, 1.8px);
+}
+
+:is(a, button):is(:hover, :focus-visible) .anim-icon--sliders .ai-knob-1 {
+  transform: translateX(5px);
+}
+:is(a, button):is(:hover, :focus-visible) .anim-icon--sliders .ai-knob-2 {
+  transform: translateX(-5px);
+}
+
+:is(a, button):is(:hover, :focus-visible) .anim-icon--mail .ai-flap {
+  transform: translateY(-1.5px);
+}
+
+:is(a, button):is(:hover, :focus-visible) .anim-icon--close {
+  transform: rotate(90deg);
+  transition: transform 280ms var(--ease-out);
+}
+
+:is(a, button):is(:hover, :focus-visible) .anim-icon--plus {
+  transform: rotate(90deg);
+  transition: transform 280ms var(--ease-out);
+}
+
+:is(a, button):is(:hover, :focus-visible) .anim-icon--play .ai-tri {
+  transform: scale(1.1);
+}
+
+:is(a, button):is(:hover, :focus-visible) .anim-icon--volume .ai-wave-2 {
+  transform: scale(1.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-icon,
+  .anim-icon path,
+  .anim-icon line,
+  .anim-icon circle {
+    transition: none !important;
+    animation: none !important;
+  }
+}

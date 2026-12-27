@@ -3,77 +3,223 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GSAP Scroll Animation</title>
-  <link rel="stylesheet" href="styles.css">
+  <title>MISS PANDE. — Graphic Designer &amp; Motion Artist</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2309090d'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23b8a1ff'/%3E%3C/svg%3E">
+  <meta name="description" content="Personal portfolio of Miss Pande — graphic designer and motion artist crafting social media campaigns, promotional posters, advertising banners and short-form cinematic edits.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/gallery.css">
 </head>
 <body>
 
-<main>
-  <section class="panel one">
-    <div class="container">
-      <div class="col">
-        <h1>Entry Point</h1>
-      </div>
-      <div class="col">
-        <p>
-          This space introduces an initial idea without defining its outcome.
-        </p>
-      </div>
-    </div>
-  </section>
+<!-- Minimal Adaptive Floating Navigation -->
+<header class="site-nav" data-nav data-nav-theme="dark">
+  <a class="site-nav__brand" href="#top" data-nav-brand>MISS PANDE<span>.</span></a>
 
-  <section class="panel two">
-    <div class="container">
-      <div class="col center">
-        <div class="img">
-          <img src="img1.jpg" alt="">
+  <nav aria-label="Primary">
+    <ul class="site-nav__links">
+      <li><a class="site-nav__link" href="#showcase">Showcase</a></li>
+      <li><a class="site-nav__link" href="#selected-works">Work</a></li>
+      <li><a class="site-nav__link" href="#playground">Playground</a></li>
+      <li><a class="site-nav__link site-nav__link--cta" href="#about-contact" data-icon-slot="nav-cta">Contact</a></li>
+    </ul>
+  </nav>
+
+  <button class="site-nav__burger" type="button" data-menu-open aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+    <span data-icon-slot="burger"></span>
+  </button>
+</header>
+
+<!-- Mobile Navigation Drawer -->
+<div class="mobile-menu" id="mobile-menu" data-mobile-menu aria-hidden="true">
+  <div class="mobile-menu__head">
+    <span class="site-nav__brand">MISS PANDE<span>.</span></span>
+    <button class="mobile-menu__close" type="button" data-menu-close aria-label="Close menu">
+      <span data-icon-slot="menu-close"></span>
+    </button>
+  </div>
+  <ul class="mobile-menu__list">
+    <li><a class="mobile-menu__link" href="#showcase" data-menu-link><span>01</span> Showcase</a></li>
+    <li><a class="mobile-menu__link" href="#selected-works" data-menu-link><span>02</span> Selected Works</a></li>
+    <li><a class="mobile-menu__link" href="#playground" data-menu-link><span>03</span> Playground</a></li>
+    <li><a class="mobile-menu__link" href="#about-contact" data-menu-link><span>04</span> About &amp; Contact</a></li>
+  </ul>
+  <p class="mobile-menu__foot">Graphic Designer &amp; Motion Artist</p>
+</div>
+
+<main id="top">
+  <!-- 01. INTERACTIVE HERO (#09090D — Fullscreen WebGL2 Particle Portrait) -->
+  <section class="portfolio-section hero" data-theme="dark" aria-label="Introduction">
+    <div class="hero__grid">
+      <div class="hero__content">
+        <div class="hero__top">
+          <span class="eyebrow">Selected Archive · Visual &amp; Motion</span>
+          <h1 class="hero__title" data-hero-reveal>MISS<br>PANDE<span class="dot">.</span></h1>
+          <p class="hero__role" data-hero-reveal>Graphic Designer &amp; Motion Artist</p>
+          <p class="hero__desc" data-hero-reveal>
+            Creating visual identities, digital campaigns and moving experiences.
+          </p>
+          <div class="hero__cta-row" data-hero-reveal>
+            <a class="btn btn--primary" href="#selected-works">
+              <span>Explore Work</span>
+              <span data-icon-slot="explore-arrow"></span>
+            </a>
+            <a class="btn btn--ghost" href="#about-contact">
+              <span>Let's Talk</span>
+              <span data-icon-slot="talk-arrow"></span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero__bottom">
+          <div class="face-controls" aria-label="Interactive portrait controls">
+            <div class="face-controls__row">
+              <div class="face-controls__nav">
+                <button class="face-controls__btn" type="button" data-face-prev aria-label="Previous portrait">
+                  <span data-icon-slot="face-prev"></span>
+                </button>
+                <span class="face-controls__counter" aria-live="polite">
+                  <span data-face-index>01</span>
+                  <span class="face-controls__sep">/</span>
+                  <span data-face-total>03</span>
+                </span>
+                <button class="face-controls__btn" type="button" data-face-next aria-label="Next portrait">
+                  <span data-icon-slot="face-next"></span>
+                </button>
+              </div>
+              <div class="face-controls__dots" data-face-dots role="tablist" aria-label="Select portrait"></div>
+            </div>
+            <div class="face-controls__hint">
+              <span>Hover to ripple · Click to burst</span>
+              <a class="hero__scroll-cue" href="#showcase">
+                <span>Scroll</span>
+                <span data-icon-slot="scroll-down"></span>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="col text">
-        <h1>Gesture</h1>
-        <p>
-          Form and expression intersect without explanation.
-        </p>
-      </div>
-    </div>
-  </section>
+      <div class="hero__stage">
+        <div class="qpc-faces-particles" data-faces-root>
+          <canvas class="qpc-faces-particles__stage" aria-hidden="true"></canvas>
+          <img class="qpc-faces-particles__fallback" src="./faces/face-1.jpg" alt="Monochrome portrait of Miss Pande">
 
-  <section class="panel three">
-    <div class="container">
-      <div class="col text">
-        <h1>Variation</h1>
-        <p>
-          Repetition is avoided in favor of subtle change.
-        </p>
-      </div>
+          <ul class="qpc-faces-particles__team">
+            <li class="qpc-faces-particles__member" data-img="face-1.jpg">
+              <h2 class="qpc-faces-particles__name">Miss Pande</h2>
+              <p class="qpc-faces-particles__role">Graphic Designer</p>
+            </li>
+            <li class="qpc-faces-particles__member" data-img="face-2.jpg">
+              <h2 class="qpc-faces-particles__name">Miss Pande</h2>
+              <p class="qpc-faces-particles__role">Motion Artist</p>
+            </li>
+            <li class="qpc-faces-particles__member" data-img="face-3.jpg">
+              <h2 class="qpc-faces-particles__name">Miss Pande</h2>
+              <p class="qpc-faces-particles__role">Visual Director</p>
+            </li>
+          </ul>
 
-      <div class="col center">
-        <div class="img">
-          <img src="img2.jpg" alt="">
+          <div class="hero__status" data-faces-status aria-live="polite">
+            <span class="hero__spinner" aria-hidden="true"></span>
+            <span data-faces-status-text>Initializing particles…</span>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="panel four">
-    <div class="container column">
-      <div class="img large">
-        <img src="img3.jpg" alt="">
+  <!-- 02. PARALLAX CREATIVE SHOWCASE (#F1EFEA — Fullscreen Parallax Cards) -->
+  <section class="portfolio-section showcase-section" id="showcase" data-theme="light" aria-labelledby="showcase-heading">
+    <div class="shell showcase-grid">
+      <div class="showcase-copy" data-showcase-copy></div>
+      <div class="showcase-stage-wrap" data-parallax-root></div>
+    </div>
+  </section>
+
+  <!-- 03. SELECTED WORKS GALLERY (#F6F5F2 — 6 Initial Artworks + Filters) -->
+  <section class="portfolio-section gallery-section" id="selected-works" data-theme="light" aria-labelledby="selected-works-heading">
+    <div class="shell">
+      <div class="gallery-header">
+        <div class="gallery-title-wrap">
+          <span class="eyebrow">03 / Creative Archive</span>
+          <h2 class="gallery-title" id="selected-works-heading">
+            <span>SELECTED WORKS</span>
+            <span class="gallery-count" data-gallery-count>00</span>
+          </h2>
+        </div>
+
+        <div class="gallery-filters" role="tablist" aria-label="Filter portfolio by category" data-gallery-filters>
+          <span class="filter-icon" data-icon-slot="filter-icon"></span>
+        </div>
       </div>
 
-      <h1>The Stance</h1>
+      <div class="work-grid" data-work-grid></div>
 
-      <p>
-        A clearer position begins to take shape.
-      </p>
+      <div class="gallery-footer">
+        <p class="gallery-progress" data-gallery-progress></p>
+        <button class="btn btn--archive" type="button" data-open-archive>
+          <span>View All Work</span>
+          <span data-icon-slot="archive-arrow"></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. CREATIVE PLAYGROUND — Interactive Card Spread (#DED7F5) -->
+  <section class="portfolio-section playground-section" id="playground" data-theme="light" aria-labelledby="playground-heading">
+    <div class="shell playground-inner">
+      <div class="playground-header" data-playground-header></div>
+      <div class="playground-stage" data-spread-root></div>
+      <div class="playground-footer">
+        <button class="spread-toggle" type="button" data-spread-toggle aria-pressed="false">
+          <span>Spread Deck</span>
+        </button>
+        <p class="playground-hint" data-playground-hint>Hover deck to spread · Click any print to inspect</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05. MERGED ABOUT & CONTACT (#09090D — Fullscreen Closing Composition) -->
+  <section class="portfolio-section closing-section" id="about-contact" data-theme="dark" aria-labelledby="closing-heading">
+    <div class="shell closing-inner">
+      <div class="closing-grid" data-closing-container></div>
+      <footer class="site-footer">
+        <span>&copy; <span data-year>2026</span> Miss Pande · Portfolio Preview</span>
+        <button class="back-to-top" type="button" data-back-to-top>
+          <span>Back to Top</span>
+          <span data-icon-slot="back-top"></span>
+        </button>
+      </footer>
     </div>
   </section>
 </main>
 
+<!-- Fullscreen Portfolio Archive Overlay (Scales cleanly to 100+ items) -->
+<div class="archive-overlay" data-archive-overlay role="dialog" aria-modal="true" aria-label="Complete Portfolio Archive" hidden>
+  <div class="archive-overlay__bar">
+    <div class="archive-overlay__title-wrap">
+      <h2 class="archive-overlay__title">ALL WORK <span class="archive-overlay__count" data-archive-count>00</span></h2>
+    </div>
+    <div class="archive-overlay__filters" role="tablist" aria-label="Filter full archive" data-archive-filters></div>
+    <button class="lb-btn" type="button" data-close-archive aria-label="Close archive">
+      <span data-icon-slot="archive-close"></span>
+    </button>
+  </div>
+  <div class="archive-overlay__scroll">
+    <div class="shell">
+      <div class="work-grid work-grid--archive" data-archive-grid></div>
+    </div>
+  </div>
+</div>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="script.js"></script>
+<script src="faces-particles.js"></script>
+<script type="module" src="js/app.js"></script>
 
 </body>
 </html>
