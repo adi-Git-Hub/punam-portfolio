@@ -11,7 +11,7 @@ export const DESIGNER_PROFILE = {
   eyebrow: 'Selected Archive · Visual & Motion',
   location: 'Independent Practice',
   availability: 'Available for select commissions',
-  portraitSrc: './faces/face-1.jpg',
+  portraitSrc: './faces/face-1.webp',
   portraitAlt: 'Monochrome portrait of Miss Pande',
   about: {
     heading: 'Design crafted for attention and rhythm.',
@@ -27,9 +27,9 @@ export const DESIGNER_PROFILE = {
     ],
   },
   heroFaces: [
-    { img: 'face-1.jpg', name: 'Miss Pande', role: 'Graphic Designer' },
-    { img: 'face-2.jpg', name: 'Miss Pande', role: 'Motion Artist' },
-    { img: 'face-3.jpg', name: 'Miss Pande', role: 'Visual Director' },
+    { img: 'face-1.webp', name: 'Miss Pande', role: 'Graphic Designer' },
+    { img: 'face-2.webp', name: 'Miss Pande', role: 'Motion Artist' },
+    { img: 'face-3.webp', name: 'Miss Pande', role: 'Visual Director' },
   ],
   contact: {
     headlineTop: "LET'S MAKE",

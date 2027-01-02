@@ -131,7 +131,7 @@ Open [`js/data/designer-profile.js`](js/data/designer-profile.js):
 | Panoramic Banner | `21:9` | `2100 × 900` px | `.webp` |
 | Video Thumbnail | Matches video | `720–1080` px wide | `.webp` |
 | Motion Video | `9:16` or `16:9` | `1080p`, 24–30fps, H.264 | `.mp4` (under 12 MB) |
-| Hero Particle Portrait | `1:1` | `800 × 800` px, pure `#000` bg | `.jpg` / `.webp` |
+| Hero Particle Portrait | `1:1` | `800 × 800` px, pure `#000` bg | `.webp` |
 
 ---
 

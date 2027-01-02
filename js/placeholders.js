@@ -6,7 +6,7 @@
  * When real artwork is uploaded for any entry, set `isPlaceholder: false`
  * in `js/data/portfolio.js` or `js/data/card-spread.js` to display that entry's file.
  */
-export const SHARED_PLACEHOLDER_IMG = './portfolio/placeholder-artwork.png';
+export const SHARED_PLACEHOLDER_IMG = './portfolio/placeholder-artwork.webp';
 
 function escapeAttr(str = '') {
   return String(str).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
